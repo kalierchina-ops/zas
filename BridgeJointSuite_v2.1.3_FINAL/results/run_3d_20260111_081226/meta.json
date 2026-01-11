@@ -1,0 +1,128 @@
+{
+  "beam": {
+    "h": 250.0,
+    "b": 150.0,
+    "span": 3000.0,
+    "cover": 25.0,
+    "end_offset_mm": 100.0
+  },
+  "plate": {
+    "length": 600.0,
+    "t_top": 3.0,
+    "t_side": 3.0
+  },
+  "connection": {
+    "web_bolts": {
+      "pattern": [
+        2,
+        1,
+        2
+      ],
+      "edge_x": 50.0,
+      "pitch_x": 80.0,
+      "gage_y": 110.0,
+      "bolt_d": 16.0
+    },
+    "top_anchors": {
+      "pattern": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "edge_x": 60.0,
+      "pitch_x": 55.0,
+      "gage_z": 55.0,
+      "anchor_d": 8.0,
+      "embed": 100.0
+    }
+  },
+  "rebar": {
+    "layer_gap_mm": 25.0,
+    "hogging": {
+      "top_layers": [
+        {
+          "n": 2,
+          "dia": 20.0
+        }
+      ],
+      "bottom_layers": [
+        {
+          "n": 2,
+          "dia": 10.0
+        }
+      ],
+      "length_mm": 1200.0,
+      "comp_len_mm": 1100.0
+    },
+    "sagging": {
+      "top_layers": [
+        {
+          "n": 2,
+          "dia": 10.0
+        }
+      ],
+      "bottom_layers": [
+        {
+          "n": 2,
+          "dia": 20.0
+        }
+      ],
+      "length_mm": 1900.0,
+      "comp_len_mm": 1800.0
+    }
+  },
+  "materials": {
+    "fc": -42.0,
+    "Ec": 30000.0,
+    "epsc0": -0.002,
+    "fcu": -20.0,
+    "epscu": -0.006,
+    "lambda": 0.1,
+    "ft": 3.0,
+    "Ets": 200.0,
+    "fy_rebar": 500.0,
+    "rebar_E": 200000.0,
+    "rebar_b": 0.01,
+    "rebar_R0": 18.0,
+    "rebar_cR1": 0.925,
+    "rebar_cR2": 0.15,
+    "fy_plate": 355.0,
+    "plate_E": 200000.0,
+    "plate_b": 0.01,
+    "plate_R0": 18.0,
+    "plate_cR1": 0.925,
+    "plate_cR2": 0.15,
+    "plate_eps_u": 0.15,
+    "fy_bolt": 640.0,
+    "bolt_E": 200000.0,
+    "bolt_b": 0.01,
+    "bolt_R0": 18.0,
+    "bolt_cR1": 0.925,
+    "bolt_cR2": 0.15,
+    "bolt_fu": 0.0
+  },
+  "analysis": {
+    "P_ref": 100000.0,
+    "n_elem_per_span": 12,
+    "dU_mm": 0.1,
+    "target_disp_mm": 30.0,
+    "max_steps": 600,
+    "tolerance": 1e-06,
+    "max_iter": 50,
+    "load_span": "Both",
+    "control_node": "Auto",
+    "guided_loading": true,
+    "viz_export": {
+      "enabled": true,
+      "dt": 0.0
+    },
+    "model_dim": "3D"
+  },
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa"
+  }
+}

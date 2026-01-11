@@ -1,0 +1,111 @@
+{
+  "beam": {
+    "b": 150.0,
+    "h": 250.0,
+    "span_L": 3000.0,
+    "end_offset": 100.0,
+    "cover": 25.0,
+    "nfY": 24,
+    "nfZ": 20
+  },
+  "plate": {
+    "t_top": 3.0,
+    "t_side": 3.0,
+    "plate_length": 600.0,
+    "eps_u_plate": 0.15
+  },
+  "materials": {
+    "fc": 40.0,
+    "fy": 500.0,
+    "fy_plate": 355.0,
+    "fy_bolt": 640.0,
+    "Es": 200000.0,
+    "Es_plate": 200000.0,
+    "Es_bolt": 210000.0,
+    "b_steel": 0.01,
+    "b_plate": 0.01,
+    "b_bolt": 0.005,
+    "R0": 18.0,
+    "cR1": 0.925,
+    "cR2": 0.15,
+    "nu_c": 0.20,
+    "values_type": "nominal"
+  },
+  "rebar": {
+    "hogging": {
+      "top_layers": [{"n": 2, "dia": 20.0}],
+      "bottom_layers": [{"n": 2, "dia": 10.0}],
+      "length_mm": 1200
+    },
+    "sagging": {
+      "top_layers": [{"n": 2, "dia": 10.0}],
+      "bottom_layers": [{"n": 2, "dia": 20.0}],
+      "length_mm": 1900
+    },
+    "discontinuity": {
+      "bottom_rebar_gap_mm": 100.0,
+      "top_rebar_gap_mm": 0.0,
+      "_notes": "REBAR discontinuity only (concrete is continuous!). Gap is total length at middle support."
+    }
+  },
+  "connection": {
+    "web_bolts": {
+      "edge_x": 50.0,
+      "pitch_x": 80.0,
+      "gage_y": 100.0,
+      "bolt_d": 16.0,
+      "double_shear": true,
+      "pretension_ratio": 0.7,
+      "friction_coef": 0.35,
+      "slip_limit_mm": 0.5,
+      "pattern": [2, 2, 2],
+      "slip_reduction_factor": 20.0,
+      "stiffness_factor": 1.0,
+      "strength_factor": 1.0,
+      "_notes": "Through-bolt: L=b+2*t_side (auto-calculated), pre-tensioned, friction_coef=0.35 for steel-concrete"
+    },
+    "contact": {
+      "enabled": true,
+      "k_normal": 1000000.0,
+      "friction_coef": 0.4,
+      "k_tangent": 100000.0,
+      "gap_tolerance": 0.0,
+      "spacing": 100.0,
+      "_notes": "Plate-concrete contact: compression-only normal, friction tangential. Prevents plate penetration into concrete."
+    },
+    "top_anchors": {
+      "edge_x": 60.0,
+      "pitch_x": 120.0,
+      "gage_z": 100.0,
+      "anchor_d": 20.0,
+      "embed": 150.0,
+      "pattern": [2],
+      "slip_reduction_factor": 10.0,
+      "stiffness_factor": 1.0,
+      "strength_factor": 1.0,
+      "shear_k0": 15000.0,
+      "shear_vy0": 50000.0,
+      "shear_factor": 1.0,
+      "use_calculated_shear": true,
+      "_notes": "use_calculated_shear=true means Vy = 0.6*fy*A (unified formula), false means use shear_vy0"
+    }
+  },
+  "analysis": {
+    "n_elem_per_span": 12,
+    "max_steps": 2000,
+    "dU_mm": -0.05,
+    "target_disp_mm": -50,
+    "tolerance": 1e-3,
+    "max_iter": 500,
+    "load_span": "Both",
+    "control_node": "Auto",
+    "guided_loading": true,
+    "geom_transf": "PDelta",
+    "include_shear_deformation": true,
+    "validation_mode": false,
+    "hog_zone_ratio": 0.15
+  },
+  "opensees": {
+    "exe": ""
+  }
+}
